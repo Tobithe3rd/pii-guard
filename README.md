@@ -3,8 +3,12 @@
 A Chrome extension (Manifest V3) that will warn you about personal data in your
 prompts before you send them.
 
-**Status:** scaffold only. It shows a grey badge on https://claude.ai. It does not
-detect anything yet, makes no network requests, and requests no extra permissions.
+**Status:** early. On https://claude.ai it reads the prompt box and shows a character
+count in a grey badge. It does not detect anything yet. The text is never logged,
+stored or sent, and the extension requests no extra permissions.
+
+If the badge says "no prompt box" while one is visible, Claude.ai's markup has
+probably changed: update the selectors in `src/composer.ts`.
 
 ## Build
 
