@@ -125,8 +125,13 @@ export function detect(text: string): Match[] {
   return found.sort((a, b) => a.start - b.start);
 }
 
-/** Highest level and a label such as "2 emails, 1 card". Never includes values. */
-export function summarize(matches: Match[]): { level: Level; label: string } {
+const LIST = new Intl.ListFormat("en", { type: "conjunction" });
+
+/**
+ * Highest level, a label such as "2 emails, 1 card", and the same as a list
+ * with the most sensitive first: "1 card and 2 emails". Never includes values.
+ */
+export function summarize(matches: Match[]): { level: Level; label: string; list: string } {
   let level: Level = "none";
   const parts: string[] = [];
   for (const [type, info] of Object.entries(TYPES)) {
@@ -135,5 +140,5 @@ export function summarize(matches: Match[]): { level: Level; label: string } {
     if (level !== "red") level = info.level;
     parts.push(`${count} ${count === 1 ? info.one : info.many}`);
   }
-  return { level, label: parts.join(", ") };
+  return { level, label: parts.join(", "), list: LIST.format([...parts].reverse()) };
 }

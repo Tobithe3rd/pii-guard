@@ -108,14 +108,16 @@ test("false positives", () => {
 
 test("summary gives the highest level and counts, never values", () => {
   const summary = (text: string) => summarize(detect(text));
-  assert.deepEqual(summary("hello"), { level: "none", label: "" });
+  assert.deepEqual(summary("hello"), { level: "none", label: "", list: "" });
   assert.deepEqual(summary("a@example.com 08031234567"), {
     level: "yellow",
     label: "1 email, 1 phone number",
+    list: "1 phone number and 1 email",
   });
   assert.deepEqual(summary("4111111111111111 a@example.com b@example.com"), {
     level: "red",
     label: "2 emails, 1 card",
+    list: "1 card and 2 emails",
   });
 });
 

@@ -4,7 +4,10 @@ A Chrome extension (Manifest V3) that will warn you about personal data in your
 prompts before you send them.
 
 **Status:** early. On https://claude.ai it checks the prompt box as you type and shows
-what it found in a badge, for example "2 emails, 1 card". It does not block sending.
+what it found in a badge, for example "2 emails, 1 card". When it
+finds something, a notice also appears above the prompt box. Dismissing the notice
+hides it until a new type of personal data appears or the prompt box is cleared.
+Nothing blocks sending.
 The text is never logged, stored or sent, and the extension requests no extra
 permissions.
 
