@@ -1,6 +1,13 @@
 import { readComposerText } from "./composer";
+import { detect, summarize } from "./detect";
 
 const DEBOUNCE_MS = 300;
+
+const COLOURS = {
+  none: { background: "#6b7280", color: "#fff" },
+  yellow: { background: "#facc15", color: "#000" },
+  red: { background: "#b91c1c", color: "#fff" },
+};
 
 const badge = document.createElement("div");
 badge.id = "pii-guard-badge";
@@ -12,8 +19,6 @@ badge.style.cssText = `
   z-index: 2147483647;
   padding: 4px 8px;
   border-radius: 6px;
-  background: #6b7280;
-  color: #fff;
   font: 12px/1.4 system-ui, sans-serif;
   pointer-events: none;
 `;
@@ -24,8 +29,10 @@ document.documentElement.append(badge);
 function refresh(): void {
   timer = undefined;
   const text = readComposerText();
+  const { level, label } = summarize(detect(text ?? ""));
+  Object.assign(badge.style, COLOURS[level]);
   badge.textContent =
-    text === null ? "PII Guard: no prompt box" : `PII Guard: ${text.length} chars`;
+    text === null ? "PII Guard: no prompt box" : label ? `PII Guard: ${label}` : "PII Guard";
 }
 
 let timer: number | undefined;

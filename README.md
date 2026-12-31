@@ -3,9 +3,18 @@
 A Chrome extension (Manifest V3) that will warn you about personal data in your
 prompts before you send them.
 
-**Status:** early. On https://claude.ai it reads the prompt box and shows a character
-count in a grey badge. It does not detect anything yet. The text is never logged,
-stored or sent, and the extension requests no extra permissions.
+**Status:** early. On https://claude.ai it checks the prompt box as you type and shows
+what it found in a badge, for example "2 emails, 1 card". It does not block sending.
+The text is never logged, stored or sent, and the extension requests no extra
+permissions.
+
+| Badge | Meaning |
+| --- | --- |
+| Grey | Nothing found |
+| Yellow | Personal: email addresses, Nigerian mobile numbers |
+| Red | Sensitive: payment cards, labelled BVN or NIN, API keys with known prefixes |
+
+Detection uses patterns, so it can miss things. A grey badge is not a guarantee.
 
 If the badge says "no prompt box" while one is visible, Claude.ai's markup has
 probably changed: update the selectors in `src/composer.ts`.
@@ -20,6 +29,14 @@ npm run build
 ```
 
 This type-checks the code and writes `dist/content.js`.
+
+## Test
+
+```sh
+npm test
+```
+
+Requires Node.js 22.18 or later, which runs TypeScript directly.
 
 ## Load in Chrome
 

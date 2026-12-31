@@ -2,8 +2,10 @@
   "name": "pii-guard",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "tsc && esbuild src/content.ts --bundle --outfile=dist/content.js"
+    "build": "tsc && esbuild src/content.ts --bundle --outfile=dist/content.js",
+    "test": "node --test"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
