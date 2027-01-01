@@ -1,5 +1,7 @@
 # PII Guard
 
+[![CI](https://github.com/Tobithe3rd/pii-guard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Tobithe3rd/pii-guard/actions/workflows/ci.yml)
+
 A Chrome extension that warns you about personal data in your
 [Claude](https://claude.ai) prompts before you send them.
 
